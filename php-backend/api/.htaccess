@@ -1,0 +1,7 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^lib(/|$) - [F,L]
+  RewriteRule \.json$ - [F,L]
+</IfModule>

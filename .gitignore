@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+bun.lock
+
+# Build & deploy outputs (dibuat otomatis di GitHub Actions)
+build/
+dist/
+deploy-output/
+server.js
+server.cjs
+.vite/
+*.tsbuildinfo
+
+# Runtime database & uploaded files
+.data/
+tmp/
+coverage/
+
+# Environment & logs
+.env*
+!.env.example
+*.log
+
+# AI Studio & IDE / OS files
+.aistudio/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

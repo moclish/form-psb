@@ -1,0 +1,6 @@
+{
+  "name": "Portal PSB Al-Furqan Paser",
+  "description": "Aplikasi web pendaftaran santri baru Pondok Pesantren Al-Furqan Paser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
