@@ -35,13 +35,18 @@ function psb_read_json_body(): array
 function psb_resolve_route(): string
 {
     $requestPath = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
-    $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/api/index.php')), '/');
+    $scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/api/index.php'));
+    $scriptDir = rtrim(dirname($scriptName), '/');
 
     $route = $requestPath;
     if ($scriptDir !== '' && $scriptDir !== '/' && psb_str_starts_with($requestPath, $scriptDir)) {
         $route = substr($requestPath, strlen($scriptDir));
-    } elseif (preg_match('#^/api(/.*)?$#', $requestPath, $m) === 1) {
+    } elseif (preg_match('#(?:^|/)api(/.*)?$#', $requestPath, $m) === 1) {
         $route = $m[1] ?? '/';
+    }
+
+    if (psb_str_starts_with($route, '/index.php')) {
+        $route = substr($route, strlen('/index.php'));
     }
 
     $route = '/' . ltrim($route, '/');

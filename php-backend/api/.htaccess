@@ -2,6 +2,20 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Pastikan header Authorization diteruskan ke PHP (CGI / FastCGI cPanel)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Hentikan rewrite jika sudah berada di index.php
+  RewriteRule ^index\.php$ - [L]
+
+  # Blokir akses langsung ke folder internal & file config JSON
   RewriteRule ^lib(/|$) - [F,L]
   RewriteRule \.json$ - [F,L]
+
+  # Arahkan seluruh request /api/* ke front controller index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [QSA,L]
 </IfModule>

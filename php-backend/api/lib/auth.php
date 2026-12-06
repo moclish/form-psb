@@ -6,6 +6,7 @@ function psb_get_bearer_token(): ?string
     $candidates = [
         $_SERVER['HTTP_AUTHORIZATION'] ?? null,
         $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? null,
+        $_SERVER['REDIRECT_REDIRECT_HTTP_AUTHORIZATION'] ?? null,
         $_SERVER['Authorization'] ?? null,
     ];
 
